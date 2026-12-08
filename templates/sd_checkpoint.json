@@ -1,0 +1,10 @@
+{
+  "_description": "SD1.5 / SDXL / SD3 style checkpoints (CheckpointLoaderSimple + KSampler). Uses the {{checkpoint}} placeholder.",
+  "1": {"class_type": "CheckpointLoaderSimple", "inputs": {"ckpt_name": "{{checkpoint}}"}, "_meta": {"title": "Load Checkpoint"}},
+  "2": {"class_type": "CLIPTextEncode", "inputs": {"text": "{{prompt}}", "clip": ["1", 1]}, "_meta": {"title": "Positive Prompt"}},
+  "3": {"class_type": "CLIPTextEncode", "inputs": {"text": "{{negative_prompt}}", "clip": ["1", 1]}, "_meta": {"title": "Negative Prompt"}},
+  "4": {"class_type": "EmptyLatentImage", "inputs": {"width": "{{width|1024}}", "height": "{{height|1024}}", "batch_size": "{{batch_size|1}}"}, "_meta": {"title": "Empty Latent Image"}},
+  "5": {"class_type": "KSampler", "inputs": {"model": ["1", 0], "seed": "{{seed}}", "steps": "{{steps|20}}", "cfg": "{{cfg|7.0}}", "sampler_name": "euler", "scheduler": "normal", "positive": ["2", 0], "negative": ["3", 0], "latent_image": ["4", 0], "denoise": 1.0}, "_meta": {"title": "KSampler"}},
+  "6": {"class_type": "VAEDecode", "inputs": {"samples": ["5", 0], "vae": ["1", 2]}, "_meta": {"title": "VAE Decode"}},
+  "7": {"class_type": "SaveImage", "inputs": {"images": ["6", 0], "filename_prefix": "{{filename_prefix|ComfyUI/mcp/sd_checkpoint}}"}, "_meta": {"title": "Save Image"}}
+}

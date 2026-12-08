@@ -1,0 +1,21 @@
+[project]
+name = "comfyui-mcp"
+version = "0.1.0"
+description = "A compact MCP server that lets OpenCode drive a local ComfyUI instance."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "gaocanyang" }]
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=2.3.0",
+    "httpx2>=2.10.0",
+    "pillow>=11",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
