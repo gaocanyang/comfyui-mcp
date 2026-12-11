@@ -2,7 +2,7 @@
 
 从零开始把 comfyui-mcp 跑起来：装前置环境 → 装本工具 → 启动 ComfyUI → 验证。
 不想看说明的话，Windows 直接运行 `scripts\install.ps1`，macOS/Linux 运行 `scripts/install.sh`，
-脚本做的是下面第 1、2、3、5 步。
+脚本负责装 uv、装依赖、注册到 OpenCode 并检查 ComfyUI 是否在线（对应第 0、2、3、4 步），不会克隆仓库，也不下载模型。
 
 ## 0. 前置环境
 
@@ -23,8 +23,8 @@ curl http://127.0.0.1:8188/system_stats
 ## 1. 获取仓库
 
 ```sh
-git clone https://github.com/<用户名>/comfyui-mcp.git
-cd comfyui-mcp
+git clone https://github.com/gaocanyang/comfyui_mcp.git
+cd comfyui_mcp
 ```
 
 ## 2. 安装依赖

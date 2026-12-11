@@ -28,8 +28,8 @@
 需要 Python 3.11+ 和 [uv](https://docs.astral.sh/uv/)。完整步骤（含一键脚本和模型下载建议）见 [INSTALL.md](INSTALL.md)。
 
 ```sh
-git clone https://github.com/<用户名>/comfyui-mcp.git
-cd comfyui-mcp
+git clone https://github.com/gaocanyang/comfyui_mcp.git
+cd comfyui_mcp
 uv sync          # 或者直接运行 scripts/install.ps1 (Windows) / scripts/install.sh (macOS/Linux)
 ```
 
