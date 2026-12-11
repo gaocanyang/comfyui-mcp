@@ -20,7 +20,7 @@
 | `upload_image` | 把本地图片上传到 ComfyUI 的 input 目录，供 `LoadImage` 节点使用 |
 | `cancel` | 中断正在运行的任务，或清空等待中的队列 |
 
-在 OpenCode 里工具名带服务器前缀，例如 `comfyui_status`；Code Mode 下写作 `tools.comfyui.status()`。
+在 OpenCode 里工具名带服务器前缀，例如 `comfyui-mcp_status`；Code Mode 下写作 `tools["comfyui-mcp"].status()`。
 工具失败时返回一段文字，写明原因和下一步，例如 ComfyUI 没启动、节点名拼错、模型文件缺失。
 
 ## 安装
@@ -28,8 +28,8 @@
 需要 Python 3.11+ 和 [uv](https://docs.astral.sh/uv/)。完整步骤（含一键脚本和模型下载建议）见 [INSTALL.md](INSTALL.md)。
 
 ```sh
-git clone https://github.com/gaocanyang/comfyui_mcp.git
-cd comfyui_mcp
+git clone https://github.com/gaocanyang/comfyui-mcp.git
+cd comfyui-mcp
 uv sync          # 或者直接运行 scripts/install.ps1 (Windows) / scripts/install.sh (macOS/Linux)
 ```
 
@@ -40,7 +40,7 @@ uv sync          # 或者直接运行 scripts/install.ps1 (Windows) / scripts/in
 用 OpenCode 自带的命令注册，把路径换成你克隆仓库的位置：
 
 ```sh
-opencode mcp add comfyui --global --env COMFYUI_URL=http://127.0.0.1:8188 -- <仓库路径>\.venv\Scripts\python.exe <仓库路径>\mcp_server.py
+opencode mcp add comfyui-mcp --global --env COMFYUI_URL=http://127.0.0.1:8188 -- <仓库路径>\.venv\Scripts\python.exe <仓库路径>\mcp_server.py
 ```
 
 macOS 和 Linux 上的解释器路径是 `<仓库路径>/.venv/bin/python`。
@@ -51,7 +51,7 @@ macOS 和 Linux 上的解释器路径是 `<仓库路径>/.venv/bin/python`。
 {
   "mcp": {
     "servers": {
-      "comfyui": {
+      "comfyui-mcp": {
         "type": "local",
         "command": [
           "<仓库路径>/.venv/Scripts/python.exe",

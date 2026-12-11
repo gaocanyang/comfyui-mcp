@@ -63,19 +63,19 @@ Write-Host "==> 解释器: $python"
 # ---- 3. 注册到 OpenCode ----
 if ($NoRegister) {
     Write-Host "==> 按要求跳过注册。手动注册命令："
-    $cmd = 'opencode mcp add comfyui --global --env COMFYUI_URL=' + $ComfyUrl + ' -- ' + $python + ' ' + $server
+    $cmd = 'opencode mcp add comfyui-mcp --global --env COMFYUI_URL=' + $ComfyUrl + ' -- ' + $python + ' ' + $server
     Write-Host ("    " + $cmd)
 } else {
     $oc = Get-Command opencode -ErrorAction SilentlyContinue
     if ($oc) {
         Write-Host "==> 注册到 OpenCode（global）"
-        & opencode mcp add comfyui --global --env "COMFYUI_URL=$ComfyUrl" -- $python $server
+        & opencode mcp add comfyui-mcp --global --env "COMFYUI_URL=$ComfyUrl" -- $python $server
         if ($LASTEXITCODE -ne 0) {
             Write-Warning "opencode mcp add 返回 $LASTEXITCODE，可改用手动方式（见 INSTALL.md）"
         }
     } else {
         Write-Warning "未找到 opencode 命令，跳过自动注册。装好 OpenCode 后运行："
-    $cmd = 'opencode mcp add comfyui --global --env COMFYUI_URL=' + $ComfyUrl + ' -- ' + $python + ' ' + $server
+    $cmd = 'opencode mcp add comfyui-mcp --global --env COMFYUI_URL=' + $ComfyUrl + ' -- ' + $python + ' ' + $server
     Write-Host ("    " + $cmd)
     }
 }
@@ -90,5 +90,5 @@ try {
 }
 
 Write-Host ""
-Write-Host "完成。在 OpenCode 里运行 /mcp 或 'opencode mcp list' 确认 comfyui 已连接，"
-Write-Host "然后让 agent 调用 comfyui_status 试一次。"
+Write-Host "完成。在 OpenCode 里运行 /mcp 或 'opencode mcp list' 确认 comfyui-mcp 已连接，"
+Write-Host "然后让 agent 调用 comfyui-mcp_status 试一次。"

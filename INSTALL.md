@@ -23,8 +23,8 @@ curl http://127.0.0.1:8188/system_stats
 ## 1. 获取仓库
 
 ```sh
-git clone https://github.com/gaocanyang/comfyui_mcp.git
-cd comfyui_mcp
+git clone https://github.com/gaocanyang/comfyui-mcp.git
+cd comfyui-mcp
 ```
 
 ## 2. 安装依赖
@@ -53,9 +53,9 @@ python -m venv .venv
 
 ```sh
 # Windows:
-opencode mcp add comfyui --global --env COMFYUI_URL=http://127.0.0.1:8188 -- "%CD%\.venv\Scripts\python.exe" "%CD%\mcp_server.py"
+opencode mcp add comfyui-mcp --global --env COMFYUI_URL=http://127.0.0.1:8188 -- "%CD%\.venv\Scripts\python.exe" "%CD%\mcp_server.py"
 # macOS/Linux:
-opencode mcp add comfyui --global --env COMFYUI_URL=http://127.0.0.1:8188 -- "$PWD/.venv/bin/python" "$PWD/mcp_server.py"
+opencode mcp add comfyui-mcp --global --env COMFYUI_URL=http://127.0.0.1:8188 -- "$PWD/.venv/bin/python" "$PWD/mcp_server.py"
 ```
 
 或手动编辑 `~/.config/opencode/opencode.json`：
@@ -64,7 +64,7 @@ opencode mcp add comfyui --global --env COMFYUI_URL=http://127.0.0.1:8188 -- "$P
 {
   "mcp": {
     "servers": {
-      "comfyui": {
+      "comfyui-mcp": {
         "type": "local",
         "command": [
           "<仓库路径>/.venv/Scripts/python.exe",
@@ -87,7 +87,7 @@ Windows 下 command 第一项写 `.venv/Scripts/python.exe`，macOS/Linux 写 `.
 
 ## 4. 验证
 
-在 OpenCode 里让 agent 调一次 `comfyui_status`（Code Mode 下是 `tools.comfyui.status()`），
+在 OpenCode 里让 agent 调一次 `comfyui-mcp_status`（Code Mode 下是 `tools["comfyui-mcp"].status()`），
 返回版本、显卡和模型列表即成功。再试 `comfyui_text_to_image` 生成一张小图。
 
 ## 5. 模型建议（可选）

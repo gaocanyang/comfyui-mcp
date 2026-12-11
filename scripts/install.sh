@@ -46,14 +46,14 @@ echo "==> 解释器: $PYTHON"
 # ---- 3. 注册到 OpenCode ----
 if [[ "$NO_REGISTER" == "1" ]]; then
     echo "==> 按要求跳过注册。手动注册命令："
-    echo "    opencode mcp add comfyui --global --env COMFYUI_URL=$COMFY_URL -- $PYTHON $SERVER"
+    echo "    opencode mcp add comfyui-mcp --global --env COMFYUI_URL=$COMFY_URL -- $PYTHON $SERVER"
 elif command -v opencode >/dev/null 2>&1; then
     echo "==> 注册到 OpenCode（global）"
-    opencode mcp add comfyui --global --env "COMFYUI_URL=$COMFY_URL" -- "$PYTHON" "$SERVER" || \
+    opencode mcp add comfyui-mcp --global --env "COMFYUI_URL=$COMFY_URL" -- "$PYTHON" "$SERVER" || \
         echo "opencode mcp add 失败，可改用手动方式（见 INSTALL.md）" >&2
 else
     echo "==> 未找到 opencode 命令，跳过自动注册。装好 OpenCode 后运行：" >&2
-    echo "    opencode mcp add comfyui --global --env COMFYUI_URL=$COMFY_URL -- $PYTHON $SERVER"
+    echo "    opencode mcp add comfyui-mcp --global --env COMFYUI_URL=$COMFY_URL -- $PYTHON $SERVER"
 fi
 
 # ---- 4. 检查 ComfyUI ----
@@ -65,5 +65,5 @@ else
 fi
 
 echo
-echo "完成。在 OpenCode 里运行 /mcp 或 'opencode mcp list' 确认 comfyui 已连接，"
-echo "然后让 agent 调用 comfyui_status 试一次。"
+echo "完成。在 OpenCode 里运行 /mcp 或 'opencode mcp list' 确认 comfyui-mcp 已连接，"
+echo "然后让 agent 调用 comfyui-mcp_status 试一次。"

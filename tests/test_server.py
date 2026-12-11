@@ -3,6 +3,7 @@
 import json
 import os
 import sys
+import tomllib
 from pathlib import Path
 
 import pytest
@@ -194,3 +195,9 @@ async def test_upload_image(client, tmp_path):
     assert (await client.call_tool("upload_image", {"file_path": str(tmp_path / "missing.png")})).is_error
     (tmp_path / "notes.txt").write_text("not an image")
     assert (await client.call_tool("upload_image", {"file_path": str(tmp_path / "notes.txt")})).is_error
+
+
+def test_version_is_only_written_in_pyproject():
+    with open(mcp_server.PROJECT_FILE, "rb") as file:
+        expected = tomllib.load(file)["project"]["version"]
+    assert mcp_server._version() == expected

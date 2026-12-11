@@ -21,12 +21,14 @@ from __future__ import annotations
 import asyncio
 import base64
 import difflib
+import importlib.metadata
 import json
 import mimetypes
 import os
 import random
 import re
 import time
+import tomllib
 import uuid
 from io import BytesIO
 from pathlib import Path
@@ -53,6 +55,8 @@ AUDIO_SUFFIXES = {".wav", ".mp3", ".flac", ".ogg", ".m4a", ".aac", ".opus"}
 KEY_MODEL_FOLDERS = ("checkpoints", "diffusion_models", "text_encoders", "loras", "vae", "upscale_models")
 MAX_UPLOAD_BYTES = 100 * 1024 * 1024
 CLIENT_ID = uuid.uuid4().hex
+SERVER_NAME = "comfyui-mcp"  # also the tool prefix in MCP clients, e.g. comfyui-mcp_status
+PROJECT_FILE = Path(__file__).with_name("pyproject.toml")  # the only place the version is written
 TEMPLATE_DIR = Path(__file__).with_name("templates")  # text_to_image workflows, one JSON file per model setup
 PLACEHOLDER = re.compile(r"\{\{(\w+)(?:\|([^}]*))?\}\}")  # {{name}} or {{name|default}}
 # Loader inputs and template placeholders that name a model file, mapped to their model folder.
@@ -405,6 +409,18 @@ async def _finish(prompt_id: str, outcome: dict[str, Any] | None, started: float
     return CallToolResult(content=content)
 
 
+def _version() -> str:
+    """Version of the installed package, or of pyproject.toml when run straight from the checkout."""
+    try:
+        return importlib.metadata.version(SERVER_NAME)
+    except importlib.metadata.PackageNotFoundError:
+        try:
+            with PROJECT_FILE.open("rb") as file:
+                return tomllib.load(file)["project"]["version"]
+        except (OSError, KeyError, TypeError):
+            return "unknown"
+
+
 async def _model_files(folder: str) -> list[str]:
     response = await _request("GET", f"/models/{folder}")
     return response.json() if response.status_code == 200 else []
@@ -505,8 +521,8 @@ async def _load_template(name: str | None, values: dict[str, Any]) -> tuple[str,
 # ------------------------------------------------------------------------- tools
 
 mcp = MCPServer(
-    "comfyui",
-    version="0.1.0",
+    SERVER_NAME,
+    version=_version(),
     instructions=(
         f"ComfyUI (a node-based image/video generator) is expected at {COMFYUI_URL}; call its `status` tool first.\n"
         "- Text to image: one call to `text_to_image`. It fills a workflow template from the server's templates folder "

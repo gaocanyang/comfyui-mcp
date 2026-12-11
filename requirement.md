@@ -85,11 +85,11 @@ ComfyUI 的 HTTP 接口能完成出图的全部步骤，但调用方要自己拼
 自动化测试用的是模拟的 ComfyUI。下面几项需要一台运行中的 ComfyUI，并装好某个模板需要的模型；
 查询类接口和工作流校验已在 ComfyUI 0.46.2 上检查过，出图主流程还没有在真机上完整跑过。在 OpenCode 里依次检查：
 
-1. `comfyui_status` 返回 ComfyUI 版本、显卡、模型数量和模板列表。
+1. `comfyui-mcp_status` 返回 ComfyUI 版本、显卡、模型数量和模板列表。
 2. 让助手"画一只猫"，`comfyui_text_to_image` 返回图片，助手能看到并描述它。
 3. 让助手上传一张本地图并跑图生图，`comfyui_queue_prompt` 返回结果。
 4. 提交一个节点名写错的工作流，报错里列出写错的节点名和建议的正确名称。
-5. 关闭 ComfyUI 后调用 `comfyui_status`，报错里提示启动 ComfyUI。
+5. 关闭 ComfyUI 后调用 `comfyui-mcp_status`，报错里提示启动 ComfyUI。
 
 ## 7. 不在范围内
 
