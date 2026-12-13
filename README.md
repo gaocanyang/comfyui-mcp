@@ -96,11 +96,10 @@ macOS 和 Linux 上的解释器路径是 `<仓库路径>/.venv/bin/python`。
 
 ## 图生图实测：按参考图替换角色
 
-2026-12-11 在 ComfyUI 0.46.2、RTX 4060 Laptop（8 GB 显存）、16 GB 内存的机器上，用 Qwen-Image-Edit-2511（GGUF Q4_K_M）
 完成了一次完整任务：把一张电影海报里的两个角色，分别换成另外两张图里的角色。
-全程只用了 `upload_image`、`list_models`、`get_node_info` 和 `queue_prompt`，没有用蒙版。
+作者在本地 ComfyUI 0.46.2、RTX 4060 Laptop（8 GB 显存）、16 GB 内存的机器上优选了这么几个模型，供朋友们参考：
 
-**环境**（下载地址见 [INSTALL.md](INSTALL.md) 第 5 节）：
+（下载地址见 [INSTALL.md](INSTALL.md) 第 5 节）：
 
 | 文件 | 放到 |
 | --- | --- |
@@ -108,8 +107,9 @@ macOS 和 Linux 上的解释器路径是 `<仓库路径>/.venv/bin/python`。
 | `qwen_2.5_vl_7b_fp8_scaled.safetensors` | `text_encoders/` |
 | `qwen_image_vae.safetensors` | `vae/` |
 | `Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors` | `loras/` |
+P.S. 另需自定义节点 [ComfyUI-GGUF](https://github.com/city96/ComfyUI-GGUF) 和它依赖的 `gguf` 包，否则 `.gguf` 主模型加载不了。
 
-另需自定义节点 [ComfyUI-GGUF](https://github.com/city96/ComfyUI-GGUF) 和它依赖的 `gguf` 包，否则 `.gguf` 主模型加载不了。
+全程只用了 `upload_image`、`list_models`、`get_node_info` 和 `queue_prompt`，没有用蒙版。
 
 **工作流**（API 格式）：
 
