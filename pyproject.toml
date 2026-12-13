@@ -30,9 +30,9 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/gaocanyang/comfyui_mcp"
-Repository = "https://github.com/gaocanyang/comfyui_mcp"
-Issues = "https://github.com/gaocanyang/comfyui_mcp/issues"
+Homepage = "https://github.com/gaocanyang/comfyui-mcp"
+Repository = "https://github.com/gaocanyang/comfyui-mcp"
+Issues = "https://github.com/gaocanyang/comfyui-mcp/issues"
 
 [project.scripts]
 comfyui-mcp = "comfyui_mcp:main"

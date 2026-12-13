@@ -45,7 +45,8 @@ python -m venv .venv
 .venv/bin/python -m pip install -e .
 ```
 
-依赖只有 `mcp` 2.x、`httpx` 和 `pillow`。
+依赖只有 `mcp` 2.x、`httpx2` 和 `pillow`。两种方式都会把本包本身也装上，所以 `.venv` 里会多出一个
+`comfyui-mcp` 命令，效果和 `python mcp_server.py` 相同；`pip install -e .` 需要联网下载构建工具 hatchling。
 
 ## 3. 注册到 OpenCode
 
@@ -77,6 +78,8 @@ opencode mcp add comfyui-mcp --global --env COMFYUI_URL=http://127.0.0.1:8188 --
 }
 ```
 
+命令末尾的 `python.exe mcp_server.py` 也可以直接换成 `.venv\Scripts\comfyui-mcp.exe`
+（macOS/Linux 是 `.venv/bin/comfyui-mcp`），两者等价。
 Windows 下 command 第一项写 `.venv/Scripts/python.exe`，macOS/Linux 写 `.venv/bin/python`。
 改完配置 OpenCode 会自动重载，`opencode mcp list` 查看连接状态。
 
@@ -88,7 +91,7 @@ Windows 下 command 第一项写 `.venv/Scripts/python.exe`，macOS/Linux 写 `.
 ## 4. 验证
 
 在 OpenCode 里让 agent 调一次 `comfyui-mcp_status`（Code Mode 下是 `tools["comfyui-mcp"].status()`），
-返回版本、显卡和模型列表即成功。再试 `comfyui_text_to_image` 生成一张小图。
+返回版本、显卡和模型列表即成功。再试 `comfyui-mcp_text_to_image` 生成一张小图。
 
 ## 5. 模型建议（可选）
 
