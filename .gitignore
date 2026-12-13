@@ -1,6 +1,6 @@
-.venv/
 __pycache__/
+.ruff_cache/
+.venv/
 .pytest_cache/
 dist/
 *.egg-info/
-.ruff_cache/
