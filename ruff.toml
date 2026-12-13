@@ -1,0 +1,16 @@
+# Lint settings. Run locally with `uvx ruff@0.17.7 check .`; CI runs the same command.
+target-version = "py311"
+
+[lint]
+# E, W  pycodestyle: style and whitespace
+# F     pyflakes: unused or undefined names
+# I     import order
+# B     bugbear: likely mistakes
+# UP    pyupgrade: syntax of the oldest supported Python (3.11)
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = [
+    "E501",  # long lines are intentional in tool docstrings and schemas; nothing enforces a wrap width
+]
+
+[lint.isort]
+combine-as-imports = true  # keep `from PIL import Image as PILImage, ImageOps` on one line

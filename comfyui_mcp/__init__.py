@@ -661,7 +661,7 @@ async def get_node_info(
               "description": (info.get("description") or "").strip(), "category": info.get("category") or "",
               "inputs": _describe_sections(info.get("input")),
               "outputs": [{"index": index, "name": name, "type": kind} for index, (kind, name) in enumerate(
-                  zip(info.get("output") or [], info.get("output_name") or info.get("output") or []))]}
+                  zip(info.get("output") or [], info.get("output_name") or info.get("output") or [], strict=False))]}
     result |= {flag: True for flag in ("output_node", "deprecated", "experimental") if info.get(flag)}
     if len(_json_text(result)) > CHARACTER_LIMIT:
         _trim(result)

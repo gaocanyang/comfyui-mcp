@@ -14,8 +14,9 @@ from fake_comfyui import FakeComfyUI, png  # noqa: E402
 fake = FakeComfyUI()
 os.environ["COMFYUI_URL"] = fake.url  # read when the server module is imported
 
-import comfyui_mcp as mcp_server  # noqa: E402
 from mcp import Client  # noqa: E402
+
+import comfyui_mcp as mcp_server  # noqa: E402
 
 mcp_server.POLL_INTERVAL = 0.02
 
