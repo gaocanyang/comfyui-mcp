@@ -1,6 +1,6 @@
 # comfyui-mcp
 
-给 OpenCode 等 MCP 客户端用的轻量 ComfyUI MCP 服务器。一个文件 `mcp_server.py`，10 个工具，
+给 OpenCode 等 MCP 客户端用的轻量 ComfyUI MCP 服务器。核心代码只有一个文件（`comfyui_mcp/__init__.py`），10 个工具，
 通过 ComfyUI 自带的 HTTP 接口工作，不需要在 ComfyUI 里安装插件。
 
 需求与验收标准见 [requirement.md](requirement.md)。
@@ -33,7 +33,7 @@ cd comfyui-mcp
 uv sync          # 或者直接运行 scripts/install.ps1 (Windows) / scripts/install.sh (macOS/Linux)
 ```
 
-`uv sync` 会创建 `.venv`，并安装 `mcp` 2.x、`httpx2` 和 `pillow`。
+`uv sync` 会创建 `.venv`，安装 `mcp` 2.x、`httpx2` 和 `pillow`，并把本包以可编辑方式装进去，之后可以用 `uv run comfyui-mcp` 启动。
 
 ## 接入 OpenCode
 
@@ -73,7 +73,7 @@ macOS 和 Linux 上的解释器路径是 `<仓库路径>/.venv/bin/python`。
 
 ## 出图模板
 
-`text_to_image` 往 `templates/` 里的工作流模板填值。模板是 ComfyUI 的 API 格式工作流，
+`text_to_image` 往 `comfyui_mcp/templates/` 里的工作流模板填值。模板是 ComfyUI 的 API 格式工作流，
 也就是 Workflow → Export (API) 导出的格式，字符串里可以放占位符：
 
 | 占位符 | 含义 |
@@ -92,7 +92,7 @@ macOS 和 Linux 上的解释器路径是 `<仓库路径>/.venv/bin/python`。
   `text_encoders/qwen_3_4b.safetensors` 和 `vae/ae.safetensors`；参数与 ComfyUI 0.46 的默认工作流一致。
 
 `text_to_image` 不指定模板时，会选第一个模型文件齐全的模板；缺文件时列出缺的是哪个。
-要支持新模型，在 ComfyUI 里把调好的工作流导出为 API 格式，把提示词等改成占位符，存成 `templates/<名字>.json`。
+要支持新模型，在 ComfyUI 里把调好的工作流导出为 API 格式，把提示词等改成占位符，存成 `comfyui_mcp/templates/<名字>.json`。
 
 ## 图生图实测：按参考图替换角色
 

@@ -195,7 +195,7 @@ class FakeComfyUI:
 
 
 class Handler(BaseHTTPRequestHandler):
-    """The routes mcp_server.py uses, with ComfyUI's response shapes."""
+    """The routes comfyui_mcp uses, with ComfyUI's response shapes."""
 
     def log_message(self, *args: Any) -> None:
         pass

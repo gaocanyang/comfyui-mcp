@@ -121,7 +121,7 @@ Qwen-Image-Edit-2511（GGUF 量化版，需要先装 [ComfyUI-GGUF](https://gith
 显存更小或内存紧张时选 Q3_K_M（9.2 GB）并配 Lightning LoRA。
 
 装好后编辑模型没有现成模板，按 README 的说明在 ComfyUI 里把调好的工作流导出为 API 格式，
-存到本仓库的 `templates/` 目录即可用 `text_to_image` 一键调用。
+存到本仓库的 `comfyui_mcp/templates/` 目录即可用 `text_to_image` 一键调用。
 
 ## 常见问题
 

@@ -1,7 +1,7 @@
 # 需求说明
 
 本文列出 comfyui-mcp 要解决的问题、功能需求、非功能需求、约束和验收标准。
-实现见 `mcp_server.py`，测试见 `tests/`，使用方法见 [README.md](README.md)。
+实现见 `comfyui_mcp/__init__.py`，测试见 `tests/`，使用方法见 [README.md](README.md)。
 
 ## 1. 目标
 
@@ -39,7 +39,7 @@ ComfyUI 的 HTTP 接口能完成出图的全部步骤，但调用方要自己拼
 | FR-08 | `get_image` 读图 | 读取输出或输入目录里的图片，按最长边缩小后返回。文件不存在或不是图片时报错。 |
 | FR-09 | `upload_image` 上传 | 只接受图片扩展名，文件要能被解码，单个不超过 100 MB。返回 `LoadImage` 节点 `image` 输入应填的值。 |
 | FR-10 | `cancel` 取消 | 指定 prompt id：运行中则中断，等待中则移除。不指定：中断当前任务并清空等待队列。id 不在队列中时报错。 |
-| FR-11 | 模板机制 | `templates/*.json` 是 API 格式工作流，支持 `{{name}}` 占位符，可以用 `{{name\|默认值}}` 写默认值，可带 `_description`。新增模型时加一个文件即可，不用改代码。 |
+| FR-11 | 模板机制 | `comfyui_mcp/templates/*.json` 是 API 格式工作流，支持 `{{name}}` 占位符，可以用 `{{name\|默认值}}` 写默认值，可带 `_description`。新增模型时加一个文件即可，不用改代码。 |
 | FR-12 | 错误信息可操作 | 预期内的失败都以工具错误返回，写明原因和下一步，不返回堆栈。 |
 
 ## 4. 非功能需求

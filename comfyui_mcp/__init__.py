@@ -56,7 +56,7 @@ KEY_MODEL_FOLDERS = ("checkpoints", "diffusion_models", "text_encoders", "loras"
 MAX_UPLOAD_BYTES = 100 * 1024 * 1024
 CLIENT_ID = uuid.uuid4().hex
 SERVER_NAME = "comfyui-mcp"  # also the tool prefix in MCP clients, e.g. comfyui-mcp_status
-PROJECT_FILE = Path(__file__).with_name("pyproject.toml")  # the only place the version is written
+PROJECT_FILE = Path(__file__).parents[1] / "pyproject.toml"  # the only place the version is written; exists only in a checkout
 TEMPLATE_DIR = Path(__file__).with_name("templates")  # text_to_image workflows, one JSON file per model setup
 PLACEHOLDER = re.compile(r"\{\{(\w+)(?:\|([^}]*))?\}\}")  # {{name}} or {{name|default}}
 # Loader inputs and template placeholders that name a model file, mapped to their model folder.
@@ -833,5 +833,10 @@ async def text_to_image(
     return await _finish(prompt_id, outcome, started, True, warnings, extra={"template": name, "settings": settings})
 
 
-if __name__ == "__main__":
+def main() -> None:
+    """Entry point of the ``comfyui-mcp`` console script."""
     mcp.run()
+
+
+if __name__ == "__main__":
+    main()
